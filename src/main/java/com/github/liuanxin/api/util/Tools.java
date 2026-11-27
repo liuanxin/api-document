@@ -4,8 +4,10 @@ import com.github.liuanxin.api.constant.ApiConst;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.databind.MapperFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectWriter;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -201,7 +203,9 @@ public class Tools {
     }
 
     // ========== json ==========
-    private static final ObjectMapper RENDER = new ObjectMapper();
+    private static final ObjectMapper RENDER = JsonMapper.builder()
+            .disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
+            .build();
 
     private static final ObjectWriter PRETTY_RENDER = RENDER.writerWithDefaultPrettyPrinter();
     public static String toJson(Object obj) {
